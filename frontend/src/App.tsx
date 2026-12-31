@@ -16,10 +16,10 @@ import { OPEN_SOURCE_MODELS, PATIENT_STARTERS, type PatientStarter } from "./dat
 import type { ConsultResponsePayload, MedicalRecord, UiChatMessage } from "./types";
 
 const MODEL_OPTIONS = [
-  { id: "@cf/qwen/qwen3.8-27b", label: "Qwen 3.8 27B · 中文临床推荐" },
-  { id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", label: "Llama 3.3 70B FP8 Fast" },
-  { id: "@cf/google/gemma-4-26b-a4b-it", label: "Gemma 4 26B · MedGemma同源" },
-  { id: "@cf/deepseek-ai/deepseek-v4.1-flash-1214", label: "DeepSeek v4.1 Flash" },
+  { id: "@cf/meta/llama-4-scout-17b-16e-instruct", label: "Llama 4 Scout 17B · 极速临床推荐" },
+  { id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", label: "Llama 3.3 70B FP8 · 深度推理" },
+  { id: "@cf/mistralai/mistral-small-3.1-24b-instruct", label: "Mistral Small 3.1 24B" },
+  { id: "@cf/meta/llama-3.1-8b-instruct-fast", label: "Llama 3.1 8B · 超低延迟" },
 ];
 
 type RightTab = "record" | "models";

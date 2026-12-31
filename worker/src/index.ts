@@ -8,24 +8,24 @@ export interface Env {
 
 const ALLOWED_MODELS = [
   {
-    id: "@cf/qwen/qwen3.8-27b",
-    label: "Qwen 3.8 27B (中文医学强推荐)",
-    family: "Alibaba Qwen",
+    id: "@cf/meta/llama-4-scout-17b-16e-instruct",
+    label: "Llama 4 Scout 17B MoE (极速推荐)",
+    family: "Meta Llama 4",
   },
   {
     id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    label: "Llama 3.3 70B FP8 Fast",
-    family: "Meta Llama",
+    label: "Llama 3.3 70B FP8 (深度临床推理)",
+    family: "Meta Llama 3.3",
   },
   {
-    id: "@cf/google/gemma-4-26b-a4b-it",
-    label: "Gemma 4 26B (MedGemma 同源架构)",
-    family: "Google Gemma",
+    id: "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    label: "Mistral Small 3.1 24B",
+    family: "Mistral AI",
   },
   {
-    id: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
-    label: "DeepSeek v4.1 Flash",
-    family: "DeepSeek",
+    id: "@cf/meta/llama-3.1-8b-instruct-fast",
+    label: "Llama 3.1 8B Fast (超低延迟)",
+    family: "Meta Llama 3.1",
   },
 ] as const;
 
@@ -230,12 +230,15 @@ export default {
         return jsonResp({ error: `当前小时请求次数已达上限 (${limit}/小时)` }, 429, env);
       }
 
-      const requestedModel = body.model && MODEL_IDS.has(body.model) ? body.model : "@cf/qwen/qwen3.8-27b";
+      const requestedModel =
+        body.model && MODEL_IDS.has(body.model)
+          ? body.model
+          : "@cf/meta/llama-4-scout-17b-16e-instruct";
       const fallbackOrder = [
         requestedModel,
         "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-        "@cf/qwen/qwen3.8-27b",
-        "@cf/google/gemma-4-26b-a4b-it",
+        "@cf/mistralai/mistral-small-3.1-24b-instruct",
+        "@cf/meta/llama-3.1-8b-instruct-fast",
       ].filter((m, idx, arr) => arr.indexOf(m) === idx);
 
       const pInfo = body.patient_info;
@@ -260,8 +263,8 @@ export default {
             run: (model: string, input: Record<string, unknown>) => Promise<unknown>;
           }).run(candidate, {
             messages: llmMessages,
-            temperature: 0.25,
-            max_tokens: 2200,
+            temperature: 0.2,
+            max_tokens: 1500,
           });
           const text = extractTextFromAiResult(aiRes);
           const obj = parseJsonPayload(text);
